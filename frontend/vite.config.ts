@@ -3,6 +3,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+const apiTarget = process.env.API_PROXY_TARGET || 'http://localhost:8080'
+
 export default defineConfig({
   plugins: [
     react(),
@@ -11,14 +13,24 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8080',
+        target: apiTarget,
         changeOrigin: true,
         secure: false,
       },
       '/storage': {
-        target: 'http://localhost:8080',
+        target: apiTarget,
         changeOrigin: true,
         secure: false,
+      },
+      '/verify': {
+        target: apiTarget,
+        changeOrigin: true,
+        secure: false,
+        bypass(req) {
+          if (req.headers.accept?.includes('text/html')) {
+            return '/index.html';
+          }
+        },
       },
     },
   },

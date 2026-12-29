@@ -20,7 +20,7 @@ services:
         max-file: "3"
 
   frontend:
-    image: node:20-alpine
+    image: node:20-slim
     container_name: vital-watch-frontend
     restart: unless-stopped
     working_dir: /app
@@ -28,7 +28,9 @@ services:
       - ./frontend:/app
     ports:
       - "5173:5173"
-    command: npm run dev
+    environment:
+      API_PROXY_TARGET: http://api:8080
+    command: npm run dev -- --host
 
   db:
     image: postgres:15-alpine
@@ -64,7 +66,7 @@ services:
     container_name: vital-watch-grafana
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3001:3000"
     volumes:
       - ./backend/provisioning/grafana/datasources:/etc/grafana/provisioning/datasources
       - grafana-data:/var/lib/grafana

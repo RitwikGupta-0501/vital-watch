@@ -52,11 +52,9 @@ func (r *DBRepository) beginTxWithRLS(ctx context.Context) (pgx.Tx, *dbgen.Queri
 	}
 
 	tenantID := getTenantID(ctx)
-	if tenantID != uuid.Nil {
-		if _, err := tx.Exec(ctx, "SELECT set_config('app.current_tenant', $1, true)", tenantID.String()); err != nil {
-			_ = tx.Rollback(ctx)
-			return nil, nil, fmt.Errorf("failed to set app.current_tenant for RLS: %w", err)
-		}
+	if _, err := tx.Exec(ctx, "SELECT set_config('app.current_tenant', $1, true)", tenantID.String()); err != nil {
+		_ = tx.Rollback(ctx)
+		return nil, nil, fmt.Errorf("failed to set app.current_tenant for RLS: %w", err)
 	}
 
 	isPlatformAdmin := false

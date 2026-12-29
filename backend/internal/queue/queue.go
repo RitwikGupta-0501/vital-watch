@@ -67,6 +67,7 @@ func (w *PrescriptionOCRWorker) Work(ctx context.Context, job *river.Job[Prescri
 	// Helper to perform guaranteed cleanup even if the parent context is timed out
 	doCleanup := func(status, notes, provider string, items []models.PrescriptionItem, notificationMsg string) error {
 		cleanupCtx, cleanupCancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+		cleanupCtx = context.WithValue(cleanupCtx, "tenant_id", models.SystemDefaultTenantID)
 		defer cleanupCancel()
 		err := w.repo.UpdatePrescriptionOCRResults(cleanupCtx, job.Args.PrescriptionID, status, notes, provider, items)
 		if notificationMsg != "" {
