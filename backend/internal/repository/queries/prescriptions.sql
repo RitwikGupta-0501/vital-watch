@@ -33,8 +33,8 @@ WHERE prescription_id = $1 AND tenant_id = @tenant_id;
 UPDATE prescriptions
 SET status = $2,
     notes = CASE
-        WHEN $3 IS NOT NULL AND notes IS NOT NULL AND notes <> '' THEN notes || E'\n' || $3
-        WHEN $3 IS NOT NULL THEN $3
+        WHEN $3::text IS NOT NULL AND notes IS NOT NULL AND notes <> '' THEN notes || E'\n' || $3::text
+        WHEN $3::text IS NOT NULL THEN $3::text
         ELSE notes
     END,
     ocr_provider = $4,
