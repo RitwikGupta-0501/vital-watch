@@ -11,9 +11,9 @@
 
 ## 🎥 Watch the Demo
 
-[![VitalWatch Demo Video](https://img.youtube.com/vi/20DZZDbzX1s/maxresdefault.jpg)](https://youtu.be/20DZZDbzX1s)
+[![VitalWatch Demo Video](https://img.youtube.com/vi/FhiH3cKMD6U/maxresdefault.jpg)](https://youtu.be/FhiH3cKMD6U)
 
-▶️ **[Watch the 2-minute walkthrough on YouTube](https://youtu.be/20DZZDbzX1s)**
+▶️ **[Watch the Demo on YouTube](https://youtu.be/20DZZDbzX1s)**
 
 ---
 
